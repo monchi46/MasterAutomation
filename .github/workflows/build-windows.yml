@@ -27,8 +27,13 @@ jobs:
           npm ci || npm install
           npm run build
 
+      - name: Setup NuGet & Install WebView2 SDK
+        run: |
+          nuget install Microsoft.Web.WebView2 -OutputDirectory packages
+        shell: pwsh
+
       - name: Configure CMake (x64)
-        run: cmake -B build -S . -A x64
+        run: cmake -B build -S . -A x64 -DJUCE_WEBVIEW2_PACKAGE_LOCATION="${{ github.workspace }}\packages"
 
       - name: Build VST3 & Standalone (Release)
         run: cmake --build build --config Release --parallel

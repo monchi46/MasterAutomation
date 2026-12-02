@@ -33,6 +33,7 @@ juce_add_plugin(MasterAutomation
     FORMATS VST3 Standalone
     PRODUCT_NAME "Master Automation"
     NEEDS_WEB_BROWSER TRUE
+    NEEDS_WEBVIEW2 TRUE
 )
 
 if(WIN32)
