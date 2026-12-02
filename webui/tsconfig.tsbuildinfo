@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/juceBridge.ts","./src/main.tsx","./src/components/AdvSwitch.tsx","./src/components/EqGraph.tsx","./src/components/ModuleHeader.tsx","./src/components/OledScreen.tsx","./src/components/RotaryKnob.tsx","./src/components/VerticalFader.tsx","./src/types/params.ts"],"version":"5.9.3"}

@@ -1,0 +1,57 @@
+name: Build Windows VST3 & Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build WebUI
+        working-directory: webui
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Configure CMake (x64)
+        run: cmake -B build -S . -A x64
+
+      - name: Build VST3 & Standalone (Release)
+        run: cmake --build build --config Release --parallel
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y
+
+      - name: Build Windows Installer (.exe)
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\MasterAutomation.iss'
+
+      - name: Upload Installer Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MasterAutomation-Windows-Installer
+          path: dist_installer/MasterAutomation_Setup_v1.0.0.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub Release with .exe
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Master Automation v1.0.0 (Windows Installer)
+          files: dist_installer/MasterAutomation_Setup_v1.0.0.exe
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
