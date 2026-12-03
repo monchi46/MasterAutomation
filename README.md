@@ -1,6 +1,6 @@
 # Master Automation (VST3 / Standalone)
 
-Multi-FX de automatización rápida para canal Master y buses de melodías en **FL Studio** (Windows x64), construido con **JUCE 8 (C++20 + CMake)** y **WebView2 (React + TypeScript + Vite)** en estilo **Dark Hardware Neumorphism**.
+Multi-FX de automatización rápida para canal Master y buses de melodías en **FL Studio** (Windows x64), construido con **JUCE 8 (C++20 + CMake)** y **WebView2 (React + TypeScript + Vite)**.
 
 ## Módulos y cadena de señal
 
@@ -16,19 +16,8 @@ Multi-FX de automatización rápida para canal Master y buses de melodías en **
 
 ## Descarga directa del instalador (`.exe`)
 
-Cada *push* a `main` ejecuta [`.github/workflows/build-windows.yml`](.github/workflows/build-windows.yml) en `windows-latest` y publica automáticamente **`MasterAutomation_Setup_v1.0.0.exe`** en la pestaña **Releases** de GitHub.
+Instala usando el .exe en Releases. 
 
-El instalador incluye un asistente paso a paso que instala:
-- `Master Automation.vst3` en `C:\Program Files\Common Files\VST3\`
-- Aplicación `Standalone` (opcional)
-- Comprobación/instalación automática de *Microsoft Edge WebView2 Runtime* si falta en el sistema.
+Version para Mac proximamente
 
 ---
-
-## Compilación manual en Windows
-
-```powershell
-.\build_windows.ps1
-```
-
-Genera el instalador en `dist_installer\MasterAutomation_Setup_v1.0.0.exe` (requiere Visual Studio 2022 C++, Node.js, CMake e Inno Setup 6).
